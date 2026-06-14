@@ -121,7 +121,16 @@ fetch('/header.html')
     .catch(error => console.error('Failed to load header:', error));
   
   const changelogData = [
-    {
+  {
+    version: "Version 1.2.0",
+    date: "Updated: Jun 14, 2026",
+    desc: "We have added a custom text field for inappropriate language reports and fixed an issue where key inputs disappeared depending on the selected offence.",
+    tag: "[Added]",
+    detail: "A text input field when selecting Inappropriate language.",
+    tag: "[Fixed]",
+    detail: "An issue where URL evidence, timestamps, server IDs, previews, and buttons were hidden when selecting Trolling or Teaming."
+  },
+  {
     version: "Version 1.1.0",
     date: "Updated: Jun 13, 2026",
     desc: "We have added a reset button to the player report form. You can now instantly clear all input fields and checkboxes to start a new report easily.",

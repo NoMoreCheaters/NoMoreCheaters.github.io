@@ -42,7 +42,7 @@ input[type="text"], input[type="datetime-local"], select { width: 100%; padding:
 <div class="container">
 <div class="card">
 <h2>CubeCraft Player Report Form</h2>
-<p style="font-size: 0.8em; color: #888; margin-top: -5px; margin-bottom: 20px; text-align: right;">Last Updated: Jun 2, 2026</p>
+<p style="font-size: 0.8em; color: #888; margin-top: -5px; margin-bottom: 20px; text-align: right;">Last Updated: Jun 14, 2026</p>
             
 <div class="field-group">
 <label>What is/are their username(s)?</label>
@@ -61,13 +61,20 @@ input[type="text"], input[type="datetime-local"], select { width: 100%; padding:
 <div class="field-group">
 <label>Offence:</label>
 <select id="c-offence" onchange="toggleReasonVisibility(); update();">
+<option value="" disabled selected>Choose one</option>
+<option value="Inappropriate language">Inappropriate language</option>
 <option value="Cheating">Cheating</option>
 <option value="Teaming">Teaming</option>
 <option value="Trolling">Trolling</option>
 </select>
 </div>
 
-<div class="field-group" id="reason-section">
+<div id="ina-section" class="field-group" style="display: none;">
+    <label>Inappropriate Language Details:</label>
+    <input type="text" id="c-ina-detail" placeholder="Input bad words details..." oninput="update()">
+</div>
+
+<div class="field-group" id="cheating-section">
 <label>What clients or modifications were they using?</label>
 <div class="checkbox-grid" id="reason-options">
 <label class="checkbox-item"><input type="checkbox" value="Anti Knockback" onchange="update()"> Anti Knockback</label>
@@ -77,9 +84,10 @@ input[type="text"], input[type="datetime-local"], select { width: 100%; padding:
 <label class="checkbox-item"><input type="checkbox" value="Reach" onchange="update()"> Reach</label>
 <label class="checkbox-item"><input type="checkbox" value="Speed" onchange="update()"> Speed</label>
 </div>
+</div>
 
 <div class="field-group">
-<label>Video Evidence URL:</label>
+<label>Video Evidence</label>
 <div class="input-with-btn">
 <input type="text" id="c-url" placeholder="https://..." oninput="update()">
 <button class="action-btn copy-small-btn" onclick="copyFrom('c-url')">Copy</button>
@@ -272,12 +280,21 @@ Please check it. Thank you!`;
     }
 function toggleReasonVisibility() {
         const offence = document.getElementById('c-offence').value;
-        const reasonSection = document.getElementById('reason-section');
+        const cheatingSection = document.getElementById('cheating-section');
+        const inaSection = document.getElementById('ina-section');
+        
         if (offence === 'Cheating') {
-            reasonSection.style.display = 'block';
+            cheatingSection.style.display = 'block';
         } else {
-            reasonSection.style.display = 'none';
+            cheatingSection.style.display = 'none';
         }
+
+        if (offence === 'Inappropriate language') {
+            inaSection.style.display = 'block';
+        } else {
+            inaSection.style.display = 'none';
+        }
+
     }
 
     function update() {
@@ -386,6 +403,9 @@ function resetForm() {
         
         const checkboxes = document.querySelectorAll('#reason-options input[type="checkbox"]');
         checkboxes.forEach(cb => cb.checked = false);
+
+        const inaCheckboxes = document.querySelectorAll('#ina-options input[type="checkbox"]');
+        inaCheckboxes.forEach(cb => cb.checked = false);
 
         document.getElementById('ts-area').innerHTML = '';
         addTsRow();
